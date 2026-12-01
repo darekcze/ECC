@@ -46,6 +46,15 @@ class OverlayTests(unittest.TestCase):
         self.assertEqual(run(self.home,["codex"],"apply")[0]["state"],"CONFLICT")
         self.assertEqual(list(victim.iterdir()),[])
 
+    def test_explicit_canonical_root(self):
+        root=(self.home/"relocated").resolve()
+        root.mkdir()
+        self.assertTrue(all(x["state"]=="INSTALLED" for x in run(self.home,["hermes"],"apply",root)))
+        self.assertTrue(all(x["state"]=="MATCH" for x in run(self.home,["hermes"],"status",root)))
+        self.assertTrue(all(x["state"]=="ABSENT" for x in run(self.home,["hermes"],"status")))
+        with self.assertRaises(ValueError):
+            run(self.home,self.targets,"apply",root)
+
     def test_missing_root(self):
         (self.home/MANIFEST["targets"]["codex"]).rmdir()
         self.assertTrue(all(x["state"]=="ROOT_MISSING" for x in run(self.home,["codex"],"apply")))

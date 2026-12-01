@@ -16,7 +16,7 @@ python3 dc4i/install.py apply
 python3 dc4i/install.py status
 python3 dc4i/install.py rollback
 ```
-Use --target codex, claude, hermes or openclaw to scope. Codex uses the shared .agents/skills root rather than installing a duplicate in .codex. Installer only creates new named folders in existing roots; rejects conflicts, never overwrites modified files and rollback removes exact, standalone matching files only. Re-run status and use the existing registry scan for installation evidence; separately verify native discovery and a bounded real invocation. A file match is not activation or proof of task quality.
+Use --target codex, claude, hermes or openclaw to scope. Codex uses the shared .agents/skills root rather than installing a duplicate in .codex. For intentionally relocated agent state, pass --target NAME --root /absolute/canonical/skills (one target only; inspect the resolved root first). Installer only creates new named folders in existing roots; rejects conflicts, never overwrites modified files and rollback removes exact, standalone matching files only. Re-run status and use the existing registry scan for installation evidence; separately verify native discovery and a bounded real invocation. A file match is not activation or proof of task quality.
 
 For an upgrade, review a pinned upstream revision, update adaptations and regenerate hashes, test a new version, and explicitly reconcile any locally modified copies. No automatic sync. Do not commit machine-specific settings, logs, private project identifiers, provider credentials or personal data to this public fork.
 

@@ -11,10 +11,14 @@ MANIFEST = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
-def run(home, targets, action):
+def run(home, targets, action, root_override=None):
+    if root_override is not None and len(targets) != 1:
+        raise ValueError('root override requires exactly one target')
+    if root_override is not None and (not root_override.is_absolute() or root_override.resolve() != root_override):
+        raise ValueError('root override must be an absolute canonical path')
     rows = []
     for target in targets:
-        root = home / MANIFEST["targets"][target]
+        root = root_override if root_override is not None else home / MANIFEST["targets"][target]
         for item in MANIFEST["skills"]:
             name = item["name"]
             source = ROOT / "skills" / name / "SKILL.md"
@@ -57,9 +61,10 @@ def main():
     parser.add_argument("action", choices=["plan", "apply", "status", "rollback"], default="plan", nargs="?")
     parser.add_argument("--home", type=Path, default=Path.home())
     parser.add_argument("--target", choices=list(MANIFEST["targets"]), action="append")
+    parser.add_argument("--root", type=Path, help="Explicit canonical skill root for one target; use for intentionally relocated state")
     args = parser.parse_args()
     targets = list(dict.fromkeys(args.target or MANIFEST["targets"]))
-    rows = run(args.home, targets, args.action)
+    rows = run(args.home, targets, args.action, args.root)
     print(json.dumps({"action": args.action, "rows": rows}, indent=2))
     if any(row["state"] in {"CONFLICT", "ROOT_MISSING", "HASH_MISMATCH"} for row in rows):
         return 2
