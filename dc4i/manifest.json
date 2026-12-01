@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "upstream": "https://github.com/affaan-m/ECC",
+  "upstream_tag": "v2.2.3",
+  "upstream_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "license": "MIT",
+  "targets": {
+    "codex": ".agents/skills",
+    "claude": ".claude/skills",
+    "hermes": ".hermes/skills",
+    "openclaw": ".openclaw/skills"
+  },
+  "skills": [
+    {
+      "name": "dc4i-ecc-search-first",
+      "sha256": "38ac9f35412cc51b09464ac16c79a798978c26f9d66e2f38b32098ad30ec4847",
+      "upstream": [
+        {
+          "path": "skills/search-first/SKILL.md",
+          "sha256": "76835db48dd910061d2e4271b1151793d2fddbabeb2d2866eed068b3580c55d5"
+        }
+      ]
+    },
+    {
+      "name": "dc4i-ecc-verification",
+      "sha256": "62fec4132c2732d89876923605a003f6dcc5f9279de5e65aa38f90858b720be4",
+      "upstream": [
+        {
+          "path": "skills/verification-loop/SKILL.md",
+          "sha256": "503aebee7d414f559c4874600081a40b1e7aea269b58073c5c9660c6641b00a0"
+        }
+      ]
+    },
+    {
+      "name": "dc4i-ecc-context",
+      "sha256": "47c31ed06825ddaa7caa5ffde08b368a2e52dd643ac5f825adf3a1f0d71d41b7",
+      "upstream": [
+        {
+          "path": "skills/strategic-compact/SKILL.md",
+          "sha256": "44a71c6dcc3fdde8061b8a78296c5d37233e4accc8cf3c794e29ac5b9f2eee28"
+        },
+        {
+          "path": "skills/iterative-retrieval/SKILL.md",
+          "sha256": "b453b16d3e36174b8487c05ab807d0321a66c2d058812b2ae129d82824183725"
+        }
+      ]
+    },
+    {
+      "name": "dc4i-ecc-cost-aware",
+      "sha256": "02edf8bd5b41244e4dc7bec22f53d8bf443422d35100dc206577529db66e159a",
+      "upstream": [
+        {
+          "path": "skills/cost-aware-llm-pipeline/SKILL.md",
+          "sha256": "2d6c19c2d21a473db8720c4f723f17d265eeec48f84614f0169be2df2fbe28ff"
+        },
+        {
+          "path": "skills/regex-vs-llm-structured-text/SKILL.md",
+          "sha256": "5d7d04591ad656ba7b8064b2fa25e83936f8bd077449dac6cc599b4c41ce662a"
+        }
+      ]
+    },
+    {
+      "name": "dc4i-ecc-eval",
+      "sha256": "729a49653e22371ebaa749a7c12a6ac4eeaeab5bf9cbc1b4255fe66b6066c0df",
+      "upstream": [
+        {
+          "path": "skills/eval-harness/SKILL.md",
+          "sha256": "3a5339a5a80099a5c9d55da9b6c8e05a690f5befc6f78d779c75dd79d818ca07"
+        }
+      ]
+    },
+    {
+      "name": "dc4i-ecc-tdd",
+      "sha256": "842a06292fcc505e5d4680d88f5b0e6636eb0b125cf284ab40cff43918abbdb2",
+      "upstream": [
+        {
+          "path": "skills/tdd-workflow/SKILL.md",
+          "sha256": "8887afa786ef30de834e7567115d3df71934b343c3d9d849714f8ea43f979ee0"
+        }
+      ]
+    },
+    {
+      "name": "dc4i-ecc-learning",
+      "sha256": "7ce77a4526bbad9ef26c7b0638ffec5b9c008c6eb981bc81fe145b77fec9b0ab",
+      "upstream": [
+        {
+          "path": "skills/continuous-learning-v2/SKILL.md",
+          "sha256": "ddad12451a0d582c6ef1b197b7be193bef613cbc74eba4117fcb74fc7a4ecd00"
+        },
+        {
+          "path": "skills/skill-stocktake/SKILL.md",
+          "sha256": "aa8f287c48c5a33bf15094358ffccbe0d4faff9eee9fa2ffcd70c8e9f3d22cdd"
+        }
+      ]
+    },
+    {
+      "name": "dc4i-ecc-database",
+      "sha256": "95c3136da3487b60b3a6cf0dd08bec991322ba1b21939984f254f240378b12a7",
+      "upstream": [
+        {
+          "path": "skills/postgres-patterns/SKILL.md",
+          "sha256": "9c8c391ae9e9aa87faa7ca091e1d395c97766df14080d0bfbea8a97721776163"
+        },
+        {
+          "path": "skills/database-migrations/SKILL.md",
+          "sha256": "dad2f1964295eee14a96e06213ce3f60992bbcdc1f37a50c828bbc2e1abd79dd"
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "hooks": false,
+    "mcp": false,
+    "memory_vault": false,
+    "scheduler": false,
+    "provider_config": false,
+    "credential_access": false
+  }
+}
